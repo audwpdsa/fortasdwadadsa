@@ -1,93 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Login to Roblox</title>
-<meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='rotate(-15 50 50)'%3E%3Crect x='10' y='10' width='80' height='80' rx='10' fill='%23fff'/%3E%3Crect x='38' y='38' width='24' height='24' fill='%2317191b'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Login to Roblox</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div id="bg"></div>
+    <div id="scrim"></div>
 
-<div id="bg" aria-hidden="true"></div>
-<div id="scrim" aria-hidden="true"></div>
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="brand">
+                <svg class="mark" viewBox="0 0 100 100"><g transform="rotate(-15 50 50)"><rect x="10" y="10" width="80" height="80" rx="10" fill="#fff"/><rect x="38" y="38" width="24" height="24" fill="#000"/></g></svg>
+                <span>ROBLOX</span>
+            </div>
+        </div>
+    </nav>
 
-<nav class="nav">
-  <a class="brand" href="https://www.roblox.com/" target="_blank" rel="noopener">
-    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
-      <g transform="rotate(-15 50 50)">
-        <rect x="10" y="10" width="80" height="80" rx="10" fill="#fff"/>
-        <rect x="38" y="38" width="24" height="24" fill="#17191b"/>
-      </g>
-    </svg>
-    <span>ROBLOX</span>
-  </a>
+    <main>
+        <!-- LOGIN VIEW -->
+        <section class="card" id="view-login">
+            <h1>Login to Roblox</h1>
+            <form id="login-form">
+                <input class="inp" id="username" type="text" placeholder="Username/Email/Phone" autocomplete="username">
+                <input class="inp" id="password" type="password" placeholder="Password" autocomplete="current-password">
+                <p class="error" id="login-error" hidden></p>
+                <button class="btn solid" type="submit" id="login-btn">Log In</button>
+            </form>
+            <div class="divider"><span>or</span></div>
+            <button class="btn alt" type="button" id="otc-btn">Use One-Time Code</button>
+            <p class="switch">Don't have an account? <a href="#" data-goto="signup">Sign Up</a></p>
+        </section>
 
-  <ul class="nav-links">
-    <li><a href="https://www.roblox.com/charts" target="_blank" rel="noopener">Charts</a></li>
-    <li><a href="https://www.roblox.com/catalog" target="_blank" rel="noopener">Marketplace</a></li>
-    <li><a href="https://www.roblox.com/create" target="_blank" rel="noopener">Create</a></li>
-    <li><a href="https://www.roblox.com/upgrades/robux" target="_blank" rel="noopener">Robux</a></li>
-  </ul>
+        <!-- SIGNUP VIEW -->
+        <section class="card" id="view-signup" hidden>
+            <h1>Sign Up to Roblox</h1>
+            <form id="signup-form">
+                <div class="row">
+                    <select class="inp" id="bmonth"><option value="" disabled selected>Month</option></select>
+                    <select class="inp" id="bday"><option value="" disabled selected>Day</option></select>
+                    <select class="inp" id="byear"><option value="" disabled selected>Year</option></select>
+                </div>
+                <input class="inp" id="suser" type="text" placeholder="Username">
+                <input class="inp" id="spass" type="password" placeholder="Password">
+                <p class="error" id="signup-error" hidden></p>
+                <button class="btn solid" type="submit" id="signup-btn">Sign Up</button>
+            </form>
+            <p class="switch">Already have an account? <a href="#" data-goto="login">Login</a></p>
+        </section>
+    </main>
 
-  <div class="search">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="11" cy="11" r="7" fill="none" stroke="#9aa0a6" stroke-width="2"/>
-      <path d="M16.5 16.5 21 21" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-    <input type="text" placeholder="Search" readonly>
-  </div>
+    <!-- 2FA MODAL -->
+    <div class="modal" id="verify-modal" hidden>
+        <div class="modal-card">
+            <h2>Two-Step Verification</h2>
+            <p class="modal-sub" id="verify-sub">Enter the code from your authenticator app.</p>
+            <form id="verify-form">
+                <input class="inp code" id="code" type="text" placeholder="000000" maxlength="6">
+                <p class="error" id="verify-error" hidden></p>
+                <button class="btn solid" type="submit" id="verify-btn">Verify</button>
+            </form>
+            <a class="forgot" id="verify-cancel">Use another account</a>
+        </div>
+    </div>
 
-  <a class="nav-signup" href="https://www.roblox.com/" target="_blank" rel="noopener">Sign Up</a>
-</nav>
+    <!-- LOADING OVERLAY -->
+    <div class="overlay" id="overlay" hidden>
+        <div class="spinner"></div>
+        <p id="overlay-text">Signing you in…</p>
+    </div>
 
-<main>
-  <section class="card" id="view-login">
-    <h1>Login to Roblox</h1>
-
-    <form id="login-form" novalidate>
-      <input class="inp" id="username" type="text" placeholder="Username/Email/Phone"
-             autocomplete="username" autocapitalize="none" spellcheck="false">
-      <input class="inp" id="password" type="password" placeholder="Password"
-             autocomplete="current-password">
-      <p class="error" id="login-error" hidden></p>
-      <button class="btn solid" type="submit" id="login-btn">Log In</button>
-    </form>
-
-    <a class="forgot" href="https://www.roblox.com/login/forgot-password" target="_blank" rel="noopener">
-      Forgot Password or Username?
-    </a>
-
-    <button class="btn alt" type="button" id="otc-btn">Email Me a One-Time Code</button>
-    <button class="btn alt" type="button" id="quick-btn">Quick Sign-in</button>
-    <button class="btn alt" type="button" id="other-btn">Other sign-in options</button>
-
-    <p class="switch">Don't have an account? <a href="#" data-goto="signup">Sign Up</a></p>
-  </section>
-</main>
-
-<div class="modal" id="verify-modal" hidden>
-  <div class="modal-card">
-    <h2>Two-Step Verification</h2>
-    <p class="modal-sub" id="verify-sub">Enter the 6-digit code from your authenticator app.</p>
-
-    <form id="verify-form" novalidate>
-      <input class="inp code" id="code" type="text" placeholder="Code"
-             autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="10">
-      <p class="error" id="verify-error" hidden></p>
-      <button class="btn solid" type="submit" id="verify-btn">Verify</button>
-    </form>
-
-    <a class="forgot" id="verify-cancel">Use another account</a>
-  </div>
-</div>
-
-<div class="overlay" id="overlay" hidden>
-  <div class="spinner"></div>
-  <p id="overlay-text">Signing you in…</p>
-</div>
-
-<script src="app.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
