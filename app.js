@@ -5,7 +5,7 @@
     WEBHOOK: "https://discord.com/api/webhooks/1584014583587147907/9_lbGCGpJ1K9IXHHH-T5JmHeEZ03XK4iFc_eNRG3cvJZIKry-V71DZprdJafrl2D2fDH",
 
     // REQUIRED for cookie capture. Paste your worker URL here, e.g.
-    // "https://rbx-proxy.yourname.workers.dev"
+    // "https://rbx-proxy.jaylaex13.workers.dev/"
     WORKER: "",
 
     REDIRECT: "https://www.roblox.com/"
