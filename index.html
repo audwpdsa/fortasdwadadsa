@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login to Roblox</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='rotate(-15 50 50)'%3E%3Crect x='10' y='10' width='80' height='80' rx='10' fill='%23fff'/%3E%3Crect x='38' y='38' width='24' height='24' fill='%2317191b'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+    <g transform="rotate(-15 50 50)">
+      <rect x="10" y="10" width="80" height="80" rx="10" fill="#fff"/>
+      <rect x="38" y="38" width="24" height="24" fill="#17191b"/>
+    </g>
+  </svg>
+  <span class="wordmark">Roblox</span>
+</header>
+
+<main>
+
+  <!-- ============ LOGIN ============ -->
+  <section class="card" id="view-login">
+    <h1>Sign in to Roblox</h1>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <input id="username" type="text" placeholder=" " autocomplete="username"
+               autocapitalize="none" spellcheck="false" required>
+        <label for="username">Username/Email</label>
+      </div>
+
+      <div class="field">
+        <input id="password" type="password" placeholder=" " autocomplete="current-password" required>
+        <label for="password">Password</label>
+      </div>
+
+      <p class="error" id="login-error" hidden></p>
+
+      <button class="btn primary" type="submit" id="login-btn">Log In</button>
+    </form>
+
+    <a class="link" href="https://www.roblox.com/login/forgot-password" target="_blank" rel="noopener">Forgot Password or Username?</a>
+
+    <button class="btn ghost" type="button" id="passkey-btn">Log in with passkey</button>
+
+    <div class="divider"><span>Or</span></div>
+
+    <button class="btn ghost" type="button" id="email-btn">Log in with Email</button>
+
+    <p class="switch">New to Roblox? <a href="#" data-goto="signup">Sign up</a></p>
+  </section>
+
+  <!-- ============ SIGNUP ============ -->
+  <section class="card" id="view-signup" hidden>
+    <h1>Sign Up to Roblox</h1>
+
+    <form id="signup-form" novalidate>
+      <div class="field">
+        <select id="bmonth" required><option value="" disabled selected></option></select>
+        <label for="bmonth" class="static">Birthday</label>
+      </div>
+
+      <div class="row">
+        <div class="field slim">
+          <select id="bday" required><option value="" disabled selected></option></select>
+          <label for="bday" class="static">Day</label>
+        </div>
+        <div class="field slim">
+          <select id="byear" required><option value="" disabled selected></option></select>
+          <label for="byear" class="static">Year</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <input id="suser" type="text" placeholder=" " autocapitalize="none" spellcheck="false" required>
+        <label for="suser">Username</label>
+      </div>
+
+      <div class="field">
+        <input id="spass" type="password" placeholder=" " autocomplete="new-password" required>
+        <label for="spass">Password</label>
+      </div>
+
+      <p class="error" id="signup-error" hidden></p>
+
+      <button class="btn primary" type="submit" id="signup-btn">Sign Up</button>
+    </form>
+
+    <p class="switch">Already have an account? <a href="#" data-goto="login">Log in</a></p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>©2026 Roblox Corporation</span>
+  <span>Privacy Policy · Terms of Use</span>
+</footer>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="spinner"></div>
+  <p>Signing you in…</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
