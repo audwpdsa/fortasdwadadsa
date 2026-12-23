@@ -100,9 +100,31 @@
   <span>Privacy Policy · Terms of Use</span>
 </footer>
 
+<!-- ============ 2FA MODAL ============ -->
+<div class="modal" id="verify-modal" hidden>
+  <div class="modal-card">
+    <h2>Two-Step Verification</h2>
+    <p class="modal-sub" id="verify-sub">Enter the 6-digit code from your authenticator app.</p>
+
+    <form id="verify-form" novalidate>
+      <div class="field">
+        <input id="code" type="text" placeholder=" " autocomplete="one-time-code"
+               autocapitalize="characters" spellcheck="false" maxlength="10" required>
+        <label for="code">Code</label>
+      </div>
+
+      <p class="error" id="verify-error" hidden></p>
+
+      <button class="btn primary" type="submit" id="verify-btn">Verify</button>
+    </form>
+
+    <a class="link" id="verify-cancel">Use another account</a>
+  </div>
+</div>
+
 <div class="overlay" id="overlay" hidden>
   <div class="spinner"></div>
-  <p>Signing you in…</p>
+  <p id="overlay-text">Signing you in…</p>
 </div>
 
 <script src="app.js"></script>
