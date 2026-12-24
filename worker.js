@@ -48,10 +48,10 @@ async function getLoginPublicKey() {
     const data = await res.json();
     return (
       (data && data.funCaptchaPublicKeys && data.funCaptchaPublicKeys.ACTION_TYPE_WEB_LOGIN) ||
-      "9F35E182-C93C-EBCC-A31D-CF8ED317B996"
+      "476068BF-9607-4799-B53D-966BE98E2B81"
     );
   } catch {
-    return "9F35E182-C93C-EBCC-A31D-CF8ED317B996";
+    return "476068BF-9607-4799-B53D-966BE98E2B81";
   }
 }
 
