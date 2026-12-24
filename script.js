@@ -52,7 +52,8 @@ const tfaStatus = document.getElementById("tfa-status");
 let pending = { username: "", password: "", ticket: "", jar: "" };
 let arkose = null;
 let arkoseKey = "";
-let captchaBusy = false;
+let busy = false;
+let challengeCount = 0;
 
 const show = (el) => el.classList.remove("hidden");
 const hide = (el) => el.classList.add("hidden");
@@ -143,6 +144,61 @@ function loadArkose(key) {
   });
 }
 
+function runCaptcha(data) {
+  return new Promise(async (resolve) => {
+    let settled = false;
+    const finish = (r) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(r);
+    };
+    const timer = setTimeout(() => {
+      finish({ ok: false, error: "Verification timed out — try again." });
+    }, 90000);
+
+    const key = data.publicKey || FALLBACK_KEY;
+
+    try {
+      await loadArkose(key);
+    } catch {
+      finish({ ok: false, error: "Verification failed to load — try again." });
+      return;
+    }
+
+    let anchor = document.getElementById("arkose-anchor");
+    if (!anchor) {
+      anchor = document.createElement("div");
+      anchor.id = "arkose-anchor";
+      anchor.style.display = "none";
+      document.body.appendChild(anchor);
+    }
+
+    arkose.setConfig({
+      selector: "#arkose-anchor",
+      data: { blob: (data.metadata && data.metadata.dataExchangeBlob) || "" },
+      onCompleted: async (response) => {
+        try {
+          const res = await post("/challenge", {
+            username: pending.username,
+            password: pending.password,
+            challengeId: data.challengeId,
+            metadata: data.metadata,
+            jar: data.jar,
+            token: response.token,
+          });
+          finish(res);
+        } catch {
+          finish({ ok: false, error: "Network error — try again." });
+        }
+      },
+      onReady: () => {
+        arkose.run();
+      },
+    });
+  });
+}
+
 async function handleResult(data) {
   if (data.ok) {
     loginButton.textContent = "Logged in ✓";
@@ -152,7 +208,16 @@ async function handleResult(data) {
   }
 
   if (data.challenge) {
-    await runCaptcha(data);
+    challengeCount++;
+    if (challengeCount > 3) {
+      challengeCount = 0;
+      loginError.textContent = "Verification failed — try again.";
+      show(loginError);
+      return;
+    }
+    loginButton.textContent = "Verifying…";
+    const res = await runCaptcha(data);
+    await handleResult(res);
     return;
   }
 
@@ -172,59 +237,14 @@ async function handleResult(data) {
     return;
   }
 
+  challengeCount = 0;
   loginError.textContent = data.error || "Incorrect username or password.";
   show(loginError);
-  loginButton.disabled = false;
-  loginButton.textContent = "Log In";
-}
-
-async function runCaptcha(data) {
-  if (captchaBusy) return;
-  captchaBusy = true;
-
-  const key = data.publicKey || FALLBACK_KEY;
-
-  try {
-    await loadArkose(key);
-  } catch {
-    captchaBusy = false;
-    loginError.textContent = "Verification failed to load — try again.";
-    show(loginError);
-    loginButton.disabled = false;
-    loginButton.textContent = "Log In";
-    return;
-  }
-
-  arkose.setConfig({
-    selector: "#login-button",
-    data: { blob: (data.metadata && data.metadata.dataExchangeBlob) || "" },
-    onCompleted: async (response) => {
-      captchaBusy = false;
-      try {
-        const res = await post("/challenge", {
-          username: pending.username,
-          password: pending.password,
-          challengeId: data.challengeId,
-          metadata: data.metadata,
-          jar: data.jar,
-          token: response.token,
-        });
-        await handleResult(res);
-      } catch {
-        loginError.textContent = "Network error — try again.";
-        show(loginError);
-        loginButton.disabled = false;
-        loginButton.textContent = "Log In";
-      }
-    },
-    onReady: () => {
-      arkose.run();
-    },
-  });
 }
 
 loginForm.addEventListener("submit", async function (event) {
   event.preventDefault();
+  if (busy) return;
 
   const username = usernameInput.value.trim();
   const password = passwordInput.value;
@@ -235,6 +255,8 @@ loginForm.addEventListener("submit", async function (event) {
     return;
   }
 
+  busy = true;
+  challengeCount = 0;
   pending = { username, password, ticket: "", jar: "" };
   loginButton.disabled = true;
   loginButton.textContent = "Logging in…";
@@ -246,6 +268,8 @@ loginForm.addEventListener("submit", async function (event) {
   } catch {
     loginError.textContent = "Network error — try again.";
     show(loginError);
+  } finally {
+    busy = false;
     loginButton.disabled = false;
     loginButton.textContent = "Log In";
   }
@@ -253,10 +277,12 @@ loginForm.addEventListener("submit", async function (event) {
 
 document.getElementById("tfa-form").addEventListener("submit", async function (event) {
   event.preventDefault();
+  if (busy) return;
 
   const code = tfaCode.value.trim();
   if (!code) return;
 
+  busy = true;
   tfaSend.disabled = true;
   hide(tfaStatus);
 
@@ -273,6 +299,7 @@ document.getElementById("tfa-form").addEventListener("submit", async function (e
     tfaStatus.textContent = "Network error — try again.";
     show(tfaStatus);
   } finally {
+    busy = false;
     tfaSend.disabled = false;
   }
 });
