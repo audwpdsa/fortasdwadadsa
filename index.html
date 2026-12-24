@@ -1,96 +1,71 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Roblox Login – Log in to Your Roblox Account</title>
-    <meta
-      name="description"
-      content="Log in to Roblox. Enter your username, email or phone and password, use a one-time code, quick sign-in, or Google and Apple sign-in options."
-    />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="application-name" content="Roblox Login" />
-    <meta name="theme-color" content="#121215" />
-    <meta name="format-detection" content="telephone=no" />
+  <title>Roblox Login – Log in to Your Roblox Account</title>
+  <meta
+    name="description"
+    content="A recreation of the Roblox login page: username, email or phone and password, one-time code, quick sign-in, and Google and Apple sign-in options."
+  />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="application-name" content="Roblox Login" />
+  <meta name="theme-color" content="#121215" />
+  <meta name="format-detection" content="telephone=no" />
 
-    <!-- Replace with your real domain -->
-    <link rel="canonical" href="https://YOUR-DOMAIN.com/" />
+  <link rel="canonical" href="https://wdadadd.github.io/" />
 
-    <!-- Claim the site: paste the values Google Search Console / Bing Webmaster give you -->
-    <meta name="google-site-verification" content="PASTE-GSC-TOKEN-HERE" />
-    <meta name="msvalidate.01" content="PASTE-BING-TOKEN-HERE" />
+  <meta name="google-site-verification" content="PASTE-GSC-TOKEN-HERE" />
+  <meta name="msvalidate.01" content="PASTE-BING-TOKEN-HERE" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Roblox Login" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Roblox Login – Log in to Your Roblox Account" />
-    <meta
-      property="og:description"
-      content="Log in to Roblox with your username, email or phone, a one-time code, or quick sign-in."
-    />
-    <meta property="og:url" content="https://YOUR-DOMAIN.com/" />
-    <meta property="og:image" content="https://YOUR-DOMAIN.com/public/sites/roblox/images/login-background.jpg" />
-    <meta property="og:image:alt" content="Roblox login page" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Roblox Login" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Roblox Login – Log in to Your Roblox Account" />
+  <meta property="og:description" content="A recreation of the Roblox login page with one-time code and quick sign-in." />
+  <meta property="og:url" content="https://wdadadd.github.io/" />
+  <meta property="og:image" content="https://wdadadd.github.io/public/sites/roblox/images/login-background.jpg" />
+  <meta property="og:image:alt" content="Roblox login page" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Roblox Login" />
-    <meta
-      name="twitter:description"
-      content="Log in to Roblox with your username, email or phone, a one-time code, or quick sign-in."
-    />
-    <meta name="twitter:image" content="https://YOUR-DOMAIN.com/public/sites/roblox/images/login-background.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Roblox Login" />
+  <meta name="twitter:description" content="A recreation of the Roblox login page with one-time code and quick sign-in." />
+  <meta name="twitter:image" content="https://wdadadd.github.io/public/sites/roblox/images/login-background.jpg" />
 
-    <link rel="icon" href="public/sites/roblox/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="public/sites/roblox/images/favicon-32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="public/sites/roblox/apple-touch-icon.png" />
-    <link rel="manifest" href="site.webmanifest" />
+  <link rel="icon" href="public/sites/roblox/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="public/sites/roblox/images/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="public/sites/roblox/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
 
-    <link
-      rel="preload"
-      href="public/sites/roblox/fonts/BuilderSans-Regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="public/sites/roblox/fonts/BuilderSans-Bold.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+  <link rel="preload" href="public/sites/roblox/fonts/BuilderSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="public/sites/roblox/fonts/BuilderSans-Bold.woff2" as="font" type="font/woff2" crossorigin />
 
-    <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css" />
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": "https://YOUR-DOMAIN.com/#webpage",
-        "url": "https://YOUR-DOMAIN.com/",
-        "name": "Roblox Login",
-        "description": "Log in to Roblox with your username, email or phone, a one-time code, or quick sign-in.",
-        "inLanguage": "en",
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://YOUR-DOMAIN.com/#website",
-          "url": "https://YOUR-DOMAIN.com/",
-          "name": "Roblox Login"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Roblox Login",
-          "url": "https://YOUR-DOMAIN.com/"
-        },
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://YOUR-DOMAIN.com/?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://wdadadd.github.io/#webpage",
+      "url": "https://wdadadd.github.io/",
+      "name": "Roblox Login",
+      "description": "A recreation of the Roblox login page.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://wdadadd.github.io/#website",
+        "url": "https://wdadadd.github.io/",
+        "name": "Roblox Login"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "wdadadd",
+        "url": "https://github.com/wdadadd"
       }
-    </script>
-  </head>
+    }
+  </script>
+</head>
   <body>
     <div class="rbx-login-page">
       <a class="rbx-skip" href="#content">Skip to Main Content</a>
