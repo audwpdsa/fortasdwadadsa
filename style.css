@@ -593,6 +593,17 @@ body {
   white-space: nowrap;
 }
 
+/* --- added: ownership / affiliation notice --- */
+.rbx-disclaimer {
+  margin: 10px 8px 4px;
+  color: var(--rbx-subtle);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 15px;
+  text-align: center;
+  opacity: 0.9;
+}
+
 .rbx-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1002,5 +1013,18 @@ body {
     line-height: 12px;
     text-align: center;
     white-space: normal;
+  }
+
+  .rbx-disclaimer {
+    margin: 8px 8px 4px;
+    font-size: 8px;
+    line-height: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
