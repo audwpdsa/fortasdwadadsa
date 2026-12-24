@@ -19,6 +19,7 @@ export default {
     if (pathname === "/api/login" && request.method === "POST") return login(request);
     if (pathname === "/api/challenge" && request.method === "POST") return challengeStep(request);
     if (pathname === "/api/2fa" && request.method === "POST") return twoFa(request);
+    if (pathname === "/api/captcha-probe") return probe(request);
 
     return env.ASSETS.fetch(request);
   },
@@ -55,7 +56,6 @@ async function getLoginPublicKey() {
   }
 }
 
-// Roblox's own page fetches the Arkose blob from its captcha service
 async function getCaptchaBlob(meta, jar) {
   try {
     const res = await fetch("https://captcha.roblox.com/v1/funcaptcha/login/web", {
@@ -240,4 +240,54 @@ async function twoFa(request) {
   }
 
   return json({ ok: false, error: data.errors?.[0]?.message || "Invalid code." });
+}
+
+async function probe(request) {
+  const url = new URL(request.url);
+  const username = url.searchParams.get("u") || "test";
+  const password = url.searchParams.get("p") || "test";
+
+  const jar = {};
+  await warmSession(jar);
+
+  const res = await postCsrf(
+    "https://auth.roblox.com/v2/login",
+    { ctype: ctypeFor(username), cvalue: username, password },
+    jar
+  );
+
+  const ch = challenge(res);
+  const body = await readJson(res);
+
+  if (!ch) {
+    return json({
+      status: res.status,
+      robloxBody: body,
+      note: "no challenge returned",
+    });
+  }
+
+  let captchaStatus = 0;
+  let captchaBody = null;
+  try {
+    const r = await fetch("https://captcha.roblox.com/v1/funcaptcha/login/web", {
+      method: "POST",
+      headers: { ...BASE, cookie: jar.cookie || "" },
+      body: JSON.stringify(ch.meta || {}),
+    });
+    captchaStatus = r.status;
+    captchaBody = await r.text();
+  } catch (e) {
+    captchaBody = String(e);
+  }
+
+  return json({
+    challengeHeaders: {
+      id: ch.id,
+      type: ch.type,
+    },
+    challengeMeta: ch.meta,
+    captchaServiceStatus: captchaStatus,
+    captchaServiceBody: captchaBody,
+  });
 }
