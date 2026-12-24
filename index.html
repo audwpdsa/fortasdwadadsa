@@ -7,14 +7,14 @@
     <title>Roblox Login – Log in to Your Roblox Account</title>
     <meta
       name="description"
-      content="A recreation of the Roblox login page: username, email or phone and password, one-time code, quick sign-in, and Google and Apple sign-in options."
+      content="Log in to Roblox with your username, email or phone and password, a one-time code, quick sign-in, or Google and Apple sign-in options."
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="application-name" content="Roblox Login" />
     <meta name="theme-color" content="#121215" />
     <meta name="format-detection" content="telephone=no" />
 
-    <link rel="canonical" href="https://wdadadd.github.io/ro/" />
+    <link rel="canonical" href="https://YOUR-DOMAIN.com/" />
 
     <meta name="google-site-verification" content="PASTE-GSC-TOKEN-HERE" />
     <meta name="msvalidate.01" content="PASTE-BING-TOKEN-HERE" />
@@ -23,15 +23,15 @@
     <meta property="og:site_name" content="Roblox Login" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Roblox Login – Log in to Your Roblox Account" />
-    <meta property="og:description" content="A recreation of the Roblox login page with one-time code and quick sign-in." />
-    <meta property="og:url" content="https://wdadadd.github.io/ro/" />
-    <meta property="og:image" content="https://wdadadd.github.io/ro/login-background.jpg" />
+    <meta property="og:description" content="Log in to Roblox with your username, email or phone and password, or with a one-time code." />
+    <meta property="og:url" content="https://YOUR-DOMAIN.com/" />
+    <meta property="og:image" content="https://YOUR-DOMAIN.com/login-background.jpg" />
     <meta property="og:image:alt" content="Roblox login page" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Roblox Login" />
-    <meta name="twitter:description" content="A recreation of the Roblox login page with one-time code and quick sign-in." />
-    <meta name="twitter:image" content="https://wdadadd.github.io/ro/login-background.jpg" />
+    <meta name="twitter:description" content="Log in to Roblox with your username, email or phone and password, or with a one-time code." />
+    <meta name="twitter:image" content="https://YOUR-DOMAIN.com/login-background.jpg" />
 
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -46,15 +46,15 @@
       {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "@id": "https://wdadadd.github.io/ro/#webpage",
-        "url": "https://wdadadd.github.io/ro/",
+        "@id": "https://YOUR-DOMAIN.com/#webpage",
+        "url": "https://YOUR-DOMAIN.com/",
         "name": "Roblox Login",
-        "description": "A recreation of the Roblox login page.",
+        "description": "Log in to Roblox with your username, email or phone and password, or with a one-time code.",
         "inLanguage": "en",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://wdadadd.github.io/ro/#website",
-          "url": "https://wdadadd.github.io/ro/",
+          "@id": "https://YOUR-DOMAIN.com/#website",
+          "url": "https://YOUR-DOMAIN.com/",
           "name": "Roblox Login"
         },
         "publisher": {
@@ -215,7 +215,7 @@
               </button>
             </li>
             <li><a href="https://www.roblox.com/sitemap?locale=en_us" target="_blank" rel="noopener noreferrer">Sitemap</a></li>
-            <li><a href="https://github.com/wdadadd/ro" target="_blank" rel="noopener noreferrer">Source</a></li>
+            <li><a href="https://github.com/wdadadd" target="_blank" rel="noopener noreferrer">Source</a></li>
             <li class="rbx-footer-spacer" aria-hidden="true"></li>
           </ul>
 
@@ -304,6 +304,35 @@
             </label>
             <button type="submit" class="rbx-otp-send" id="otp-send" disabled>Send Code</button>
             <p class="rbx-otp-status hidden" id="otp-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="rbx-modal-backdrop hidden" id="tfa-modal">
+        <div class="rbx-modal rbx-otp-modal" role="dialog" aria-modal="true" aria-labelledby="tfa-title">
+          <div class="rbx-modal-header">
+            <button type="button" class="rbx-modal-close left" data-close-modal aria-label="Close">
+              <img src="close.svg" alt="" width="16" height="16" />
+            </button>
+            <h2 id="tfa-title">Two-Factor Verification</h2>
+          </div>
+          <form class="rbx-otp-body" id="tfa-form" novalidate>
+            <p id="tfa-hint">Enter the code for your account.</p>
+            <label class="rbx-otp-input">
+              <span class="rbx-skip">Verification code</span>
+              <input
+                id="tfa-code"
+                name="code"
+                type="text"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="10"
+                placeholder="Code"
+                required
+              />
+            </label>
+            <button type="submit" class="rbx-otp-send" id="tfa-send">Verify</button>
+            <p class="rbx-otp-status hidden" id="tfa-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
