@@ -167,6 +167,17 @@ function extractUnifiedId(meta) {
   return sp.genericChallengeId || meta.sessionId || "";
 }
 
+function extractBlob(meta) {
+  if (!meta) return "";
+  if (meta.dataExchangeBlob) return meta.dataExchangeBlob;
+  if (meta.blob) return meta.blob;
+  if (meta.sessionId) return meta.sessionId;
+  const sp = parseShared(meta);
+  if (sp.blob) return sp.blob;
+  if (sp.genericChallengeId) return sp.genericChallengeId;
+  return "";
+}
+
 function runCaptcha(data) {
   return new Promise(async (resolve) => {
     let settled = false;
@@ -181,7 +192,9 @@ function runCaptcha(data) {
     }, 90000);
 
     const key = data.publicKey || FALLBACK_KEY;
-    console.log("arkose key:", key, "meta:", JSON.stringify(data.metadata));
+    const blob = data.blob || extractBlob(data.metadata);
+
+    console.log("arkose key:", key, "blob:", blob, "meta:", JSON.stringify(data.metadata));
 
     try {
       await loadArkose();
@@ -201,11 +214,11 @@ function runCaptcha(data) {
 
     const Ctor = window.FunCaptcha || window.ArkoseEnforcement;
 
-    // no blob — new roblox metadata doesn't carry one; let arkose run its own session
     new Ctor({
       public_key: key,
       surl: ARKOSE_SERVER,
       target: "arkose-anchor",
+      data: blob ? { blob } : {},
       callback: async (response) => {
         const token = typeof response === "string" ? response : response && response.token;
         if (!token) return;
