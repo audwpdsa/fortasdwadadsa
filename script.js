@@ -214,11 +214,10 @@ function runCaptcha(data) {
 
     const Ctor = window.FunCaptcha || window.ArkoseEnforcement;
 
-    new Ctor({
+   new Ctor({
       public_key: key,
       surl: ARKOSE_SERVER,
       target: "arkose-anchor",
-      data: blob ? { blob } : {},
       callback: async (response) => {
         const token = typeof response === "string" ? response : response && response.token;
         if (!token) return;
