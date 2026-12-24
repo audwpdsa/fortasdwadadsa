@@ -139,7 +139,7 @@ loginForm.addEventListener("submit", async function (event) {
   try {
     let data = null;
 
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < 1; attempt++) {
       loginButton.textContent = attempt ? "Verifying…" : "Logging in…";
       data = await post("/login", { username, password });
       if (!data.challenge) break;
