@@ -1,0 +1,7 @@
+{
+  "name": "rbx-login",
+  "private": true,
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
