@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in to Roblox</title>
+    <link rel="icon" href="public/sites/roblox/favicon.ico" />
+    <link rel="apple-touch-icon" href="public/sites/roblox/apple-touch-icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="rbx-login-page">
+      <a class="rbx-skip" href="#content">Skip to Main Content</a>
+
+      <header class="rbx-header" id="header">
+        <div class="rbx-header-inner">
+          <a class="rbx-logo" href="https://www.roblox.com/" aria-label="Roblox">
+            <img
+              class="rbx-logo-wordmark"
+              src="public/sites/roblox/images/logo.svg"
+              alt=""
+              width="118"
+              height="30"
+            />
+            <img
+              class="rbx-logo-mark"
+              src="public/sites/roblox/images/logo-r.svg"
+              alt=""
+              width="30"
+              height="30"
+            />
+          </a>
+
+          <nav class="rbx-nav" aria-label="Primary">
+            <a href="https://www.roblox.com/charts">Charts</a>
+            <a href="https://www.roblox.com/catalog">Marketplace</a>
+            <a href="https://create.roblox.com/">Create</a>
+            <a href="https://www.roblox.com/upgrades/robux?ctx=navpopover">Robux</a>
+          </nav>
+
+          <div class="rbx-header-right">
+            <div class="rbx-search" id="search-box">
+              <form id="search-form">
+                <label class="rbx-search-field">
+                  <img src="public/sites/roblox/images/search.svg" alt="" width="16" height="16" />
+                  <input
+                    id="search-input"
+                    type="search"
+                    placeholder="Search"
+                    maxlength="120"
+                    autocomplete="off"
+                  />
+                </label>
+              </form>
+            </div>
+            <a class="rbx-signup" href="https://www.roblox.com/account/signupredir?returnUrl=">Sign Up</a>
+            <button type="button" class="rbx-search-icon-btn" id="mobile-search-btn" aria-label="Search">
+              <img src="public/sites/roblox/images/search.svg" alt="" width="20" height="20" />
+            </button>
+          </div>
+
+          <nav class="rbx-mobile-nav" aria-label="Primary mobile">
+            <a href="https://www.roblox.com/charts">Charts</a>
+            <a href="https://www.roblox.com/catalog">Marketplace</a>
+            <a href="https://create.roblox.com/">Create</a>
+            <a href="https://www.roblox.com/upgrades/robux?ctx=navpopover">Robux</a>
+          </nav>
+        </div>
+      </header>
+
+      <button type="button" class="rbx-search-overlay hidden" id="search-overlay" aria-label="Close search"></button>
+      <div class="rbx-search-landing hidden" id="search-landing">
+        <p>Try searching for</p>
+        <div class="rbx-search-chips">
+          <a href="https://www.roblox.com/discover/?Keyword=Tycoon">Tycoon</a>
+          <a href="https://www.roblox.com/discover/?Keyword=Escape">Escape</a>
+          <a href="https://www.roblox.com/discover/?Keyword=Survival">Survival</a>
+          <a href="https://www.roblox.com/discover/?Keyword=Story">Story</a>
+          <a href="https://www.roblox.com/discover/?Keyword=Sandbox">Sandbox</a>
+          <a href="https://www.roblox.com/discover/?Keyword=Escape%20Room">Escape Room</a>
+          <a href="https://www.roblox.com/discover/?Keyword=Tower%20Defense">Tower Defense</a>
+          <a href="https://www.roblox.com/discover/?Keyword=Life">Life</a>
+          <a href="https://www.roblox.com/discover/?Keyword=RPG">RPG</a>
+          <a href="https://www.roblox.com/discover/?Keyword=Quiz">Quiz</a>
+        </div>
+      </div>
+
+      <main class="rbx-main" id="content">
+        <div class="rbx-hero">
+          <div class="rbx-login-stage">
+            <section class="rbx-login-card" aria-labelledby="login-heading">
+              <h1 id="login-heading">Login to Roblox</h1>
+              <form id="login-form" novalidate>
+                <div class="rbx-field">
+                  <label class="rbx-skip" for="login-username">Username/Email/Phone</label>
+                  <input
+                    id="login-username"
+                    name="username"
+                    type="text"
+                    autocomplete="username"
+                    placeholder="Username/Email/Phone"
+                  />
+                </div>
+                <div class="rbx-field">
+                  <label class="rbx-skip" for="login-password">Password</label>
+                  <input
+                    id="login-password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Password"
+                  />
+                  <p class="rbx-login-error hidden" id="login-form-error"></p>
+                </div>
+                <button type="submit" class="rbx-btn-login" id="login-button">Log In</button>
+              </form>
+              <div class="rbx-forgot">
+                <a id="forgot-link" href="https://www.roblox.com/login/forgot-password-or-username">
+                  Forgot Password or Username?
+                </a>
+              </div>
+              <div class="rbx-divider"></div>
+              <button type="button" class="rbx-btn-control rbx-btn-otp" id="otp-open">
+                Email Me a One-Time Code
+              </button>
+              <button type="button" class="rbx-btn-control rbx-btn-quick" id="quick-open">
+                Quick Sign-in
+              </button>
+              <button type="button" class="rbx-btn-control rbx-btn-other" id="sso-open">
+                Other sign-in options
+              </button>
+              <div class="rbx-signup-option">
+                <span>Don't have an account?</span>
+                <a href="https://www.roblox.com/CreateAccount">Sign Up</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="rbx-footer">
+        <div class="rbx-footer-inner">
+          <ul class="rbx-footer-links">
+            <li><a href="https://www.roblox.com/info/about-us?locale=en_us" target="_blank" rel="noreferrer">About Us</a></li>
+            <li><a href="https://www.roblox.com/info/jobs?locale=en_us" target="_blank" rel="noreferrer">Jobs</a></li>
+            <li><a href="https://www.roblox.com/info/blog?locale=en_us" target="_blank" rel="noreferrer">Newsroom</a></li>
+            <li><a href="https://www.roblox.com/info/parents?locale=en_us" target="_blank" rel="noreferrer">Parents</a></li>
+            <li><a href="https://www.roblox.com/giftcards?locale=en_us" target="_blank" rel="noreferrer">Buy Gift Cards</a></li>
+            <li><a href="https://www.roblox.com/info/help?locale=en_us" target="_blank" rel="noreferrer">Help</a></li>
+            <li><a href="https://www.roblox.com/info/terms?locale=en_us" target="_blank" rel="noreferrer">Terms</a></li>
+            <li><a href="https://www.roblox.com/info/accessibility?locale=en_us" target="_blank" rel="noreferrer">Accessibility</a></li>
+            <li><a href="https://www.roblox.com/info/privacy?locale=en_us" target="_blank" rel="noreferrer">Privacy</a></li>
+            <li>
+              <button type="button" id="privacy-choices">
+                Your Privacy Choices
+                <img src="public/sites/roblox/images/privacy-choices.webp" alt="" width="30" height="14" />
+              </button>
+            </li>
+            <li><a href="https://www.roblox.com/sitemap?locale=en_us" target="_blank" rel="noreferrer">Sitemap</a></li>
+            <li class="rbx-footer-spacer" aria-hidden="true"></li>
+          </ul>
+
+          <div class="rbx-footer-bottom">
+            <div class="rbx-lang">
+              <button type="button" class="rbx-lang-btn" id="lang-btn" aria-expanded="false">
+                <span id="lang-label">English (United States)</span>
+                <img src="public/sites/roblox/images/chevron-down.svg" alt="" width="16" height="16" />
+              </button>
+              <ul class="rbx-lang-menu hidden" id="lang-menu" role="listbox">
+                <li><button type="button" aria-selected="true">English (United States)</button></li>
+                <li><button type="button">Bahasa Indonesia</button></li>
+                <li><button type="button">Dansk</button></li>
+                <li><button type="button">Deutsch</button></li>
+                <li><button type="button">Español</button></li>
+                <li><button type="button">Français</button></li>
+                <li><button type="button">Italiano</button></li>
+                <li><button type="button">Nederlands</button></li>
+                <li><button type="button">Polski</button></li>
+                <li><button type="button">Português (Brasil)</button></li>
+                <li><button type="button">Tiếng Việt</button></li>
+                <li><button type="button">Türkçe</button></li>
+                <li><button type="button">日本語</button></li>
+                <li><button type="button">한국어</button></li>
+                <li><button type="button">简体中文</button></li>
+              </ul>
+            </div>
+            <p class="rbx-copyright">
+              ©2026 Roblox Corporation. Roblox, the Roblox logo and Powering Imagination are among
+              our registered and unregistered trademarks in the U.S. and other countries.
+            </p>
+          </div>
+        </div>
+      </footer>
+
+      <div class="rbx-modal-backdrop hidden" id="sso-modal">
+        <div class="rbx-modal" role="dialog" aria-labelledby="sso-title">
+          <div class="rbx-modal-header">
+            <button type="button" class="rbx-modal-close" data-close-modal aria-label="close">
+              <img src="public/sites/roblox/images/close.svg" alt="" width="16" height="16" />
+            </button>
+            <h4 id="sso-title">Other sign-in options</h4>
+          </div>
+          <div class="rbx-modal-body">
+            <button type="button" class="rbx-sso-btn" data-roblox-login>
+              <img src="public/sites/roblox/images/google.svg" alt="" width="16" height="16" />
+              Google
+            </button>
+            <button type="button" class="rbx-sso-btn" data-roblox-login>
+              <img src="public/sites/roblox/images/apple.svg" alt="" width="16" height="16" />
+              Apple
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rbx-modal-backdrop hidden" id="otp-modal">
+        <div class="rbx-modal rbx-otp-modal" role="dialog" aria-labelledby="otp-title">
+          <div class="rbx-modal-header">
+            <button type="button" class="rbx-modal-close left" data-close-modal aria-label="Close">
+              <img src="public/sites/roblox/images/close.svg" alt="" width="16" height="16" />
+            </button>
+            <h2 id="otp-title">Get One-Time Code</h2>
+          </div>
+          <form class="rbx-otp-body" id="otp-form">
+            <p>Enter the email verified on your account to receive a one-time code.</p>
+            <label class="rbx-otp-input">
+              <span class="rbx-skip">Email</span>
+              <input id="otp-email" type="email" placeholder="Email" autocomplete="email" maxlength="320" />
+            </label>
+            <button type="submit" class="rbx-otp-send" id="otp-send" disabled>Send Code</button>
+            <p class="rbx-otp-status hidden" id="otp-status"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="rbx-modal-backdrop hidden" id="quick-modal">
+        <div class="rbx-modal" role="dialog" aria-labelledby="quick-title">
+          <div class="rbx-modal-header">
+            <button type="button" class="rbx-modal-close left" data-close-modal aria-label="close">
+              <img src="public/sites/roblox/images/close.svg" alt="" width="16" height="16" />
+            </button>
+            <h4 id="quick-title">Quick Sign In Code</h4>
+          </div>
+          <div class="rbx-quick-body">
+            <b>Option 1</b>
+            <div id="qr-code"></div>
+            <p class="rbx-quick-help">
+              Scan this QR code from your logged in device's camera.
+              <br />
+              <a
+                href="https://en.help.roblox.com/hc/en-us/articles/360056582012"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Having trouble?
+              </a>
+            </p>
+            <p class="rbx-quick-copy" style="margin-top: 16px">
+              <b>Option 2</b>
+            </p>
+            <div class="rbx-quick-code">LOCAL1</div>
+            <p class="rbx-quick-help">
+              Open your Roblox app and go to:
+              <br />
+              <b>More Page &gt; Quick Sign In</b> to enter your code.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
