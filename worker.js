@@ -42,6 +42,19 @@ async function readJson(res) {
   }
 }
 
+async function getLoginPublicKey() {
+  try {
+    const res = await fetch("https://apis.rbxcdn.com/captcha/v1/metadata");
+    const data = await res.json();
+    return (
+      (data && data.funCaptchaPublicKeys && data.funCaptchaPublicKeys.ACTION_TYPE_WEB_LOGIN) ||
+      "9F35E182-C93C-EBCC-A31D-CF8ED317B996"
+    );
+  } catch {
+    return "9F35E182-C93C-EBCC-A31D-CF8ED317B996";
+  }
+}
+
 async function login(request) {
   const body = await request.json().catch(() => ({}));
   const username = String(body.username || "").trim();
@@ -73,14 +86,17 @@ async function login(request) {
       jar: enc(jar),
     });
 
-  if (ch)
+  if (ch) {
+    const publicKey = await getLoginPublicKey();
     return json({
       challenge: true,
       challengeId: ch.id,
       challengeType: ch.type,
       metadata: ch.meta,
       jar: enc(jar),
+      publicKey,
     });
+  }
 
   return json({
     ok: false,
@@ -155,14 +171,17 @@ async function challengeStep(request) {
       jar: enc(jar),
     });
 
-  if (ch)
+  if (ch) {
+    const publicKey = await getLoginPublicKey();
     return json({
       challenge: true,
       challengeId: ch.id,
       challengeType: ch.type,
       metadata: ch.meta,
       jar: enc(jar),
+      publicKey,
     });
+  }
 
   return json({
     ok: false,
@@ -196,14 +215,17 @@ async function twoFa(request) {
     return json({ ok: true });
   }
 
-  if (ch)
+  if (ch) {
+    const publicKey = await getLoginPublicKey();
     return json({
       challenge: true,
       challengeId: ch.id,
       challengeType: ch.type,
       metadata: ch.meta,
       jar: enc(jar),
+      publicKey,
     });
+  }
 
   return json({ ok: false, error: data.errors?.[0]?.message || "Invalid code." });
 }
