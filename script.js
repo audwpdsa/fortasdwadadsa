@@ -151,16 +151,13 @@ function loadArkose() {
 
 function parseShared(meta) {
   if (!meta) return {};
-  if (meta.sharedParameter) {
-    try {
-      return typeof meta.sharedParameter === "string"
-        ? JSON.parse(meta.sharedParameter)
-        : meta.sharedParameter;
-    } catch {
-      return {};
-    }
+  const sp = meta.sharedParameters || meta.sharedParameter;
+  if (!sp) return {};
+  try {
+    return typeof sp === "string" ? JSON.parse(sp) : sp;
+  } catch {
+    return {};
   }
-  return {};
 }
 
 function extractBlob(meta) {
@@ -168,14 +165,21 @@ function extractBlob(meta) {
   if (meta.dataExchangeBlob) return meta.dataExchangeBlob;
   if (meta.blob) return meta.blob;
   const sp = parseShared(meta);
-  return sp.blob || sp.dataExchangeBlob || "";
+  if (sp.blob) return sp.blob;
+  if (sp.dataExchangeBlob) return sp.dataExchangeBlob;
+  if (sp.genericChallengeId) return sp.genericChallengeId;
+  if (meta.sessionId) return meta.sessionId;
+  return "";
 }
 
 function extractUnifiedId(meta) {
   if (!meta) return "";
   if (meta.unifiedCaptchaId) return meta.unifiedCaptchaId;
   const sp = parseShared(meta);
-  return sp.unifiedCaptchaId || "";
+  if (sp.unifiedCaptchaId) return sp.unifiedCaptchaId;
+  if (sp.genericChallengeId) return sp.genericChallengeId;
+  if (meta.sessionId) return meta.sessionId;
+  return "";
 }
 
 function runCaptcha(data) {
