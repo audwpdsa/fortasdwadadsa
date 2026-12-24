@@ -50,8 +50,6 @@ const tfaSend = document.getElementById("tfa-send");
 const tfaStatus = document.getElementById("tfa-status");
 
 let pending = { username: "", password: "", ticket: "", jar: "" };
-let arkose = null;
-let arkoseKey = "";
 let busy = false;
 let challengeCount = 0;
 
@@ -126,19 +124,16 @@ function drawQr() {
   document.getElementById("qr-code").appendChild(svg);
 }
 
-function loadArkose(key) {
+function loadArkose() {
   return new Promise((resolve, reject) => {
-    if (arkose && arkoseKey === key) return resolve(arkose);
-
-    window.setupEnforcement = function (enforcement) {
-      arkose = enforcement;
-      arkoseKey = key;
-      resolve(enforcement);
-    };
+    if (window.FunCaptcha || window.ArkoseEnforcement) return resolve();
 
     const s = document.createElement("script");
-    s.src = "https://roblox-api.arkoselabs.com/v2/" + key + "/api.js";
-    s.setAttribute("data-callback", "setupEnforcement");
+    s.src = "https://roblox-api.arkoselabs.com/fc/api/";
+    s.onload = () => {
+      if (window.FunCaptcha || window.ArkoseEnforcement) resolve();
+      else reject(new Error("arkose missing"));
+    };
     s.onerror = () => reject(new Error("arkose failed"));
     document.head.appendChild(s);
   });
@@ -160,7 +155,7 @@ function runCaptcha(data) {
     const key = data.publicKey || FALLBACK_KEY;
 
     try {
-      await loadArkose(key);
+      await loadArkose();
     } catch {
       finish({ ok: false, error: "Verification failed to load — try again." });
       return;
@@ -170,14 +165,21 @@ function runCaptcha(data) {
     if (!anchor) {
       anchor = document.createElement("div");
       anchor.id = "arkose-anchor";
-      anchor.style.display = "none";
+      anchor.style.cssText =
+        "position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);";
       document.body.appendChild(anchor);
     }
 
-    arkose.setConfig({
-      selector: "#arkose-anchor",
+    const Ctor = window.FunCaptcha || window.ArkoseEnforcement;
+
+    new Ctor({
+      public_key: key,
+      target: "arkose-anchor",
       data: { blob: (data.metadata && data.metadata.dataExchangeBlob) || "" },
-      onCompleted: async (response) => {
+      callback: async (response) => {
+        const token =
+          typeof response === "string" ? response : response && response.token;
+        if (!token) return;
         try {
           const res = await post("/challenge", {
             username: pending.username,
@@ -185,15 +187,12 @@ function runCaptcha(data) {
             challengeId: data.challengeId,
             metadata: data.metadata,
             jar: data.jar,
-            token: response.token,
+            token,
           });
           finish(res);
         } catch {
           finish({ ok: false, error: "Network error — try again." });
         }
-      },
-      onReady: () => {
-        arkose.run();
       },
     });
   });
