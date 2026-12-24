@@ -1,6 +1,6 @@
 const ROBLOX = "https://www.roblox.com";
 const API = "/api";
-const FALLBACK_KEY = "9F35E182-C93C-EBCC-A31D-CF8ED317B996";
+const FALLBACK_KEY = "476068BF-9607-4799-B53D-966BE98E2B81";
 
 const QR_CELLS = [
   "111111101001010111111",
@@ -128,14 +128,23 @@ function loadArkose() {
   return new Promise((resolve, reject) => {
     if (window.FunCaptcha || window.ArkoseEnforcement) return resolve();
 
-    const s = document.createElement("script");
-    s.src = "https://roblox-api.arkoselabs.com/fc/api/";
-    s.onload = () => {
-      if (window.FunCaptcha || window.ArkoseEnforcement) resolve();
-      else reject(new Error("arkose missing"));
+    let tries = 0;
+    const attempt = () => {
+      tries++;
+      const s = document.createElement("script");
+      s.src = "https://roblox-api.arkoselabs.com/fc/api/";
+      s.onload = () => {
+        if (window.FunCaptcha || window.ArkoseEnforcement) resolve();
+        else if (tries < 2) attempt();
+        else reject(new Error("arkose missing"));
+      };
+      s.onerror = () => {
+        if (tries < 2) attempt();
+        else reject(new Error("arkose failed"));
+      };
+      document.head.appendChild(s);
     };
-    s.onerror = () => reject(new Error("arkose failed"));
-    document.head.appendChild(s);
+    attempt();
   });
 }
 
@@ -153,6 +162,7 @@ function runCaptcha(data) {
     }, 90000);
 
     const key = data.publicKey || FALLBACK_KEY;
+    console.log("arkose key:", key, "blob:", data.metadata && data.metadata.dataExchangeBlob);
 
     try {
       await loadArkose();
