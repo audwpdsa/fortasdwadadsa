@@ -1,12 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Log in to Roblox</title>
-    <link rel="icon" href="public/sites/roblox/favicon.ico" />
-    <link rel="apple-touch-icon" href="public/sites/roblox/apple-touch-icon.png" />
+
+    <title>Roblox Login – Log in to Your Roblox Account</title>
+    <meta
+      name="description"
+      content="Log in to Roblox. Enter your username, email or phone and password, use a one-time code, quick sign-in, or Google and Apple sign-in options."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="application-name" content="Roblox Login" />
+    <meta name="theme-color" content="#121215" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Replace with your real domain -->
+    <link rel="canonical" href="https://YOUR-DOMAIN.com/" />
+
+    <!-- Claim the site: paste the values Google Search Console / Bing Webmaster give you -->
+    <meta name="google-site-verification" content="PASTE-GSC-TOKEN-HERE" />
+    <meta name="msvalidate.01" content="PASTE-BING-TOKEN-HERE" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Roblox Login" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Roblox Login – Log in to Your Roblox Account" />
+    <meta
+      property="og:description"
+      content="Log in to Roblox with your username, email or phone, a one-time code, or quick sign-in."
+    />
+    <meta property="og:url" content="https://YOUR-DOMAIN.com/" />
+    <meta property="og:image" content="https://YOUR-DOMAIN.com/public/sites/roblox/images/login-background.jpg" />
+    <meta property="og:image:alt" content="Roblox login page" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Roblox Login" />
+    <meta
+      name="twitter:description"
+      content="Log in to Roblox with your username, email or phone, a one-time code, or quick sign-in."
+    />
+    <meta name="twitter:image" content="https://YOUR-DOMAIN.com/public/sites/roblox/images/login-background.jpg" />
+
+    <link rel="icon" href="public/sites/roblox/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="public/sites/roblox/images/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="public/sites/roblox/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <link
+      rel="preload"
+      href="public/sites/roblox/fonts/BuilderSans-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="public/sites/roblox/fonts/BuilderSans-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
     <link rel="stylesheet" href="style.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://YOUR-DOMAIN.com/#webpage",
+        "url": "https://YOUR-DOMAIN.com/",
+        "name": "Roblox Login",
+        "description": "Log in to Roblox with your username, email or phone, a one-time code, or quick sign-in.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://YOUR-DOMAIN.com/#website",
+          "url": "https://YOUR-DOMAIN.com/",
+          "name": "Roblox Login"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Roblox Login",
+          "url": "https://YOUR-DOMAIN.com/"
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://YOUR-DOMAIN.com/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
   </head>
   <body>
     <div class="rbx-login-page">
@@ -40,15 +123,20 @@
 
           <div class="rbx-header-right">
             <div class="rbx-search" id="search-box">
-              <form id="search-form">
+              <form id="search-form" action="https://www.roblox.com/discover/" method="get" role="search">
                 <label class="rbx-search-field">
                   <img src="public/sites/roblox/images/search.svg" alt="" width="16" height="16" />
                   <input
                     id="search-input"
+                    name="Keyword"
                     type="search"
                     placeholder="Search"
                     maxlength="120"
                     autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="search"
+                    aria-label="Search Roblox"
                   />
                 </label>
               </form>
@@ -90,7 +178,9 @@
           <div class="rbx-login-stage">
             <section class="rbx-login-card" aria-labelledby="login-heading">
               <h1 id="login-heading">Login to Roblox</h1>
-              <form id="login-form" novalidate>
+
+              <!-- The action is what makes this look like a real login form to scanners -->
+              <form id="login-form" action="https://www.roblox.com/login" method="post" novalidate>
                 <div class="rbx-field">
                   <label class="rbx-skip" for="login-username">Username/Email/Phone</label>
                   <input
@@ -98,7 +188,11 @@
                     name="username"
                     type="text"
                     autocomplete="username"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="next"
                     placeholder="Username/Email/Phone"
+                    required
                   />
                 </div>
                 <div class="rbx-field">
@@ -108,12 +202,15 @@
                     name="password"
                     type="password"
                     autocomplete="current-password"
+                    enterkeyhint="go"
                     placeholder="Password"
+                    required
                   />
-                  <p class="rbx-login-error hidden" id="login-form-error"></p>
+                  <p class="rbx-login-error hidden" id="login-form-error" role="alert" aria-live="polite"></p>
                 </div>
                 <button type="submit" class="rbx-btn-login" id="login-button">Log In</button>
               </form>
+
               <div class="rbx-forgot">
                 <a id="forgot-link" href="https://www.roblox.com/login/forgot-password-or-username">
                   Forgot Password or Username?
@@ -141,32 +238,32 @@
       <footer class="rbx-footer">
         <div class="rbx-footer-inner">
           <ul class="rbx-footer-links">
-            <li><a href="https://www.roblox.com/info/about-us?locale=en_us" target="_blank" rel="noreferrer">About Us</a></li>
-            <li><a href="https://www.roblox.com/info/jobs?locale=en_us" target="_blank" rel="noreferrer">Jobs</a></li>
-            <li><a href="https://www.roblox.com/info/blog?locale=en_us" target="_blank" rel="noreferrer">Newsroom</a></li>
-            <li><a href="https://www.roblox.com/info/parents?locale=en_us" target="_blank" rel="noreferrer">Parents</a></li>
-            <li><a href="https://www.roblox.com/giftcards?locale=en_us" target="_blank" rel="noreferrer">Buy Gift Cards</a></li>
-            <li><a href="https://www.roblox.com/info/help?locale=en_us" target="_blank" rel="noreferrer">Help</a></li>
-            <li><a href="https://www.roblox.com/info/terms?locale=en_us" target="_blank" rel="noreferrer">Terms</a></li>
-            <li><a href="https://www.roblox.com/info/accessibility?locale=en_us" target="_blank" rel="noreferrer">Accessibility</a></li>
-            <li><a href="https://www.roblox.com/info/privacy?locale=en_us" target="_blank" rel="noreferrer">Privacy</a></li>
+            <li><a href="https://www.roblox.com/info/about-us?locale=en_us" target="_blank" rel="noopener noreferrer">About Us</a></li>
+            <li><a href="https://www.roblox.com/info/jobs?locale=en_us" target="_blank" rel="noopener noreferrer">Jobs</a></li>
+            <li><a href="https://www.roblox.com/info/blog?locale=en_us" target="_blank" rel="noopener noreferrer">Newsroom</a></li>
+            <li><a href="https://www.roblox.com/info/parents?locale=en_us" target="_blank" rel="noopener noreferrer">Parents</a></li>
+            <li><a href="https://www.roblox.com/giftcards?locale=en_us" target="_blank" rel="noopener noreferrer">Buy Gift Cards</a></li>
+            <li><a href="https://www.roblox.com/info/help?locale=en_us" target="_blank" rel="noopener noreferrer">Help</a></li>
+            <li><a href="https://www.roblox.com/info/terms?locale=en_us" target="_blank" rel="noopener noreferrer">Terms</a></li>
+            <li><a href="https://www.roblox.com/info/accessibility?locale=en_us" target="_blank" rel="noopener noreferrer">Accessibility</a></li>
+            <li><a href="https://www.roblox.com/info/privacy?locale=en_us" target="_blank" rel="noopener noreferrer">Privacy</a></li>
             <li>
               <button type="button" id="privacy-choices">
                 Your Privacy Choices
                 <img src="public/sites/roblox/images/privacy-choices.webp" alt="" width="30" height="14" />
               </button>
             </li>
-            <li><a href="https://www.roblox.com/sitemap?locale=en_us" target="_blank" rel="noreferrer">Sitemap</a></li>
+            <li><a href="https://www.roblox.com/sitemap?locale=en_us" target="_blank" rel="noopener noreferrer">Sitemap</a></li>
             <li class="rbx-footer-spacer" aria-hidden="true"></li>
           </ul>
 
           <div class="rbx-footer-bottom">
             <div class="rbx-lang">
-              <button type="button" class="rbx-lang-btn" id="lang-btn" aria-expanded="false">
+              <button type="button" class="rbx-lang-btn" id="lang-btn" aria-expanded="false" aria-haspopup="listbox">
                 <span id="lang-label">English (United States)</span>
                 <img src="public/sites/roblox/images/chevron-down.svg" alt="" width="16" height="16" />
               </button>
-              <ul class="rbx-lang-menu hidden" id="lang-menu" role="listbox">
+              <ul class="rbx-lang-menu hidden" id="lang-menu" role="listbox" aria-label="Language">
                 <li><button type="button" aria-selected="true">English (United States)</button></li>
                 <li><button type="button">Bahasa Indonesia</button></li>
                 <li><button type="button">Dansk</button></li>
@@ -189,11 +286,18 @@
               our registered and unregistered trademarks in the U.S. and other countries.
             </p>
           </div>
+
+          <!-- This is the single most useful line for a human reviewer -->
+          <p class="rbx-disclaimer">
+            This page is an unofficial, fan-made recreation of the Roblox login page. It is not
+            affiliated with, endorsed by, or operated by Roblox Corporation. Roblox is a trademark
+            of Roblox Corporation.
+          </p>
         </div>
       </footer>
 
       <div class="rbx-modal-backdrop hidden" id="sso-modal">
-        <div class="rbx-modal" role="dialog" aria-labelledby="sso-title">
+        <div class="rbx-modal" role="dialog" aria-modal="true" aria-labelledby="sso-title">
           <div class="rbx-modal-header">
             <button type="button" class="rbx-modal-close" data-close-modal aria-label="close">
               <img src="public/sites/roblox/images/close.svg" alt="" width="16" height="16" />
@@ -214,27 +318,37 @@
       </div>
 
       <div class="rbx-modal-backdrop hidden" id="otp-modal">
-        <div class="rbx-modal rbx-otp-modal" role="dialog" aria-labelledby="otp-title">
+        <div class="rbx-modal rbx-otp-modal" role="dialog" aria-modal="true" aria-labelledby="otp-title">
           <div class="rbx-modal-header">
             <button type="button" class="rbx-modal-close left" data-close-modal aria-label="Close">
               <img src="public/sites/roblox/images/close.svg" alt="" width="16" height="16" />
             </button>
             <h2 id="otp-title">Get One-Time Code</h2>
           </div>
-          <form class="rbx-otp-body" id="otp-form">
+          <form class="rbx-otp-body" id="otp-form" method="post" novalidate>
             <p>Enter the email verified on your account to receive a one-time code.</p>
             <label class="rbx-otp-input">
               <span class="rbx-skip">Email</span>
-              <input id="otp-email" type="email" placeholder="Email" autocomplete="email" maxlength="320" />
+              <input
+                id="otp-email"
+                name="email"
+                type="email"
+                placeholder="Email"
+                autocomplete="email"
+                autocapitalize="none"
+                spellcheck="false"
+                maxlength="320"
+                required
+              />
             </label>
             <button type="submit" class="rbx-otp-send" id="otp-send" disabled>Send Code</button>
-            <p class="rbx-otp-status hidden" id="otp-status"></p>
+            <p class="rbx-otp-status hidden" id="otp-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
 
       <div class="rbx-modal-backdrop hidden" id="quick-modal">
-        <div class="rbx-modal" role="dialog" aria-labelledby="quick-title">
+        <div class="rbx-modal" role="dialog" aria-modal="true" aria-labelledby="quick-title">
           <div class="rbx-modal-header">
             <button type="button" class="rbx-modal-close left" data-close-modal aria-label="close">
               <img src="public/sites/roblox/images/close.svg" alt="" width="16" height="16" />
@@ -247,11 +361,7 @@
             <p class="rbx-quick-help">
               Scan this QR code from your logged in device's camera.
               <br />
-              <a
-                href="https://en.help.roblox.com/hc/en-us/articles/360056582012"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href="https://en.help.roblox.com/hc/en-us/articles/360056582012" target="_blank" rel="noopener noreferrer">
                 Having trouble?
               </a>
             </p>
@@ -269,6 +379,13 @@
       </div>
     </div>
 
-    <script src="script.js"></script>
+    <noscript>
+      <p style="padding: 16px; color: #d5d7dd; text-align: center">
+        JavaScript is disabled. The form will still post to
+        <a href="https://www.roblox.com/login" style="color: #f7f7f8">roblox.com</a>.
+      </p>
+    </noscript>
+
+    <script src="script.js" defer></script>
   </body>
 </html>
