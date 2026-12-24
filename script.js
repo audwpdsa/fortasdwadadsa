@@ -1,6 +1,7 @@
 const ROBLOX = "https://www.roblox.com";
 const API = "/api";
 const FALLBACK_KEY = "476068BF-9607-4799-B53D-966BE98E2B81";
+const ARKOSE_SERVER = "https://roblox-api.arkoselabs.com";
 
 const QR_CELLS = [
   "111111101001010111111",
@@ -132,7 +133,7 @@ function loadArkose() {
     const attempt = () => {
       tries++;
       const s = document.createElement("script");
-      s.src = "https://roblox-api.arkoselabs.com/fc/api/";
+      s.src = ARKOSE_SERVER + "/fc/api/";
       s.onload = () => {
         if (window.FunCaptcha || window.ArkoseEnforcement) resolve();
         else if (tries < 2) attempt();
@@ -146,6 +147,35 @@ function loadArkose() {
     };
     attempt();
   });
+}
+
+function parseShared(meta) {
+  if (!meta) return {};
+  if (meta.sharedParameter) {
+    try {
+      return typeof meta.sharedParameter === "string"
+        ? JSON.parse(meta.sharedParameter)
+        : meta.sharedParameter;
+    } catch {
+      return {};
+    }
+  }
+  return {};
+}
+
+function extractBlob(meta) {
+  if (!meta) return "";
+  if (meta.dataExchangeBlob) return meta.dataExchangeBlob;
+  if (meta.blob) return meta.blob;
+  const sp = parseShared(meta);
+  return sp.blob || sp.dataExchangeBlob || "";
+}
+
+function extractUnifiedId(meta) {
+  if (!meta) return "";
+  if (meta.unifiedCaptchaId) return meta.unifiedCaptchaId;
+  const sp = parseShared(meta);
+  return sp.unifiedCaptchaId || "";
 }
 
 function runCaptcha(data) {
@@ -162,7 +192,10 @@ function runCaptcha(data) {
     }, 90000);
 
     const key = data.publicKey || FALLBACK_KEY;
-    console.log("arkose key:", key, "blob:", data.metadata && data.metadata.dataExchangeBlob);
+    const blob = extractBlob(data.metadata);
+    const unifiedCaptchaId = extractUnifiedId(data.metadata);
+
+    console.log("arkose key:", key, "blob:", blob, "meta:", JSON.stringify(data.metadata));
 
     try {
       await loadArkose();
@@ -184,8 +217,9 @@ function runCaptcha(data) {
 
     new Ctor({
       public_key: key,
+      surl: ARKOSE_SERVER,
       target: "arkose-anchor",
-      data: { blob: (data.metadata && data.metadata.dataExchangeBlob) || "" },
+      data: { blob },
       callback: async (response) => {
         const token =
           typeof response === "string" ? response : response && response.token;
@@ -195,7 +229,11 @@ function runCaptcha(data) {
             username: pending.username,
             password: pending.password,
             challengeId: data.challengeId,
-            metadata: data.metadata,
+            metadata: {
+              ...data.metadata,
+              unifiedCaptchaId,
+              dataExchangeBlob: blob,
+            },
             jar: data.jar,
             token,
           });
