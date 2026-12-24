@@ -16,7 +16,7 @@ body {
 
 @font-face {
   font-family: "Builder Sans";
-  src: url("public/sites/roblox/fonts/BuilderSans-Light.woff2") format("woff2");
+  src: url("BuilderSans-Light.woff2") format("woff2");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@ body {
 
 @font-face {
   font-family: "Builder Sans";
-  src: url("public/sites/roblox/fonts/BuilderSans-Regular.woff2") format("woff2");
+  src: url("BuilderSans-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -32,7 +32,7 @@ body {
 
 @font-face {
   font-family: "Builder Sans";
-  src: url("public/sites/roblox/fonts/BuilderSans-Medium.woff2") format("woff2");
+  src: url("BuilderSans-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -40,7 +40,7 @@ body {
 
 @font-face {
   font-family: "Builder Sans";
-  src: url("public/sites/roblox/fonts/BuilderSans-SemiBold.woff2") format("woff2");
+  src: url("BuilderSans-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -48,7 +48,7 @@ body {
 
 @font-face {
   font-family: "Builder Sans";
-  src: url("public/sites/roblox/fonts/BuilderSans-Bold.woff2") format("woff2");
+  src: url("BuilderSans-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -56,7 +56,7 @@ body {
 
 @font-face {
   font-family: "Builder Sans";
-  src: url("public/sites/roblox/fonts/BuilderSans-ExtraBold.woff2") format("woff2");
+  src: url("BuilderSans-ExtraBold.woff2") format("woff2");
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -302,7 +302,7 @@ body {
   min-height: 100vh;
   background-image:
     radial-gradient(circle, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0.75) 100%),
-    url("public/sites/roblox/images/login-background.jpg");
+    url("login-background.jpg");
   background-position: 0 0, 50% 50%;
   background-repeat: repeat, no-repeat;
   background-size: auto, cover;
@@ -593,7 +593,6 @@ body {
   white-space: nowrap;
 }
 
-/* --- added: ownership / affiliation notice --- */
 .rbx-disclaimer {
   margin: 10px 8px 4px;
   color: var(--rbx-subtle);
@@ -844,9 +843,6 @@ body {
 
   .rbx-logo-wordmark {
     margin-left: 0;
-  }
-
-  .rbx-logo-wordmark {
     display: none;
   }
 
