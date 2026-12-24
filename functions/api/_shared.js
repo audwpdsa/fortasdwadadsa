@@ -12,6 +12,12 @@ const BASE = {
   origin: "https://www.roblox.com",
   referer: "https://www.roblox.com/",
   "user-agent": UA,
+  "sec-ch-ua": '"Chromium";v="131", "Not_A Brand";v="24"',
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": '"Windows"',
+  "sec-fetch-dest": "empty",
+  "sec-fetch-mode": "cors",
+  "sec-fetch-site": "same-site",
 };
 
 export const json = (body, status = 200) =>
@@ -35,32 +41,47 @@ export function findCookie(res, name) {
   return "";
 }
 
-// One request, with a per-request cookie jar + csrf token
+function absorb(res, jar) {
+  const fresh = setCookies(res).map((c) => c.split(";")[0]).join("; ");
+  if (fresh) jar.cookie = jar.cookie ? jar.cookie + "; " + fresh : fresh;
+  const t = res.headers.get("x-csrf-token");
+  if (t) jar.csrf = t;
+}
+
+export async function get(url, jar) {
+  const headers = { ...BASE };
+  delete headers["content-type"];
+  if (jar.cookie) headers.cookie = jar.cookie;
+  const res = await fetch(url, { method: "GET", headers, redirect: "manual" });
+  absorb(res, jar);
+  return res;
+}
+
 export async function post(url, payload, jar) {
   const headers = { ...BASE };
   if (jar.csrf) headers["x-csrf-token"] = jar.csrf;
-  if (jar.cookie) headers["cookie"] = jar.cookie;
-
+  if (jar.cookie) headers.cookie = jar.cookie;
   const res = await fetch(url, {
     method: "POST",
     headers,
     body: JSON.stringify(payload),
     redirect: "manual",
   });
-
-  const fresh = setCookies(res).map((c) => c.split(";")[0]).join("; ");
-  if (fresh) jar.cookie = jar.cookie ? jar.cookie + "; " + fresh : fresh;
-  const t = res.headers.get("x-csrf-token");
-  if (t) jar.csrf = t;
-
+  absorb(res, jar);
   return res;
 }
 
-// Roblox hands out a CSRF token on a 403; retry once with it
 export async function postCsrf(url, payload, jar) {
   let res = await post(url, payload, jar);
   if (res.status === 403 && jar.csrf) res = await post(url, payload, jar);
   return res;
+}
+
+// Build a believable session: cookies + CSRF token before touching auth
+export async function warmSession(jar) {
+  await get("https://www.roblox.com/", jar).catch(() => {});
+  await get("https://www.roblox.com/login", jar).catch(() => {});
+  await get("https://auth.roblox.com/v2/logout?noSignout=true", jar).catch(() => {});
 }
 
 export function challenge(res) {
