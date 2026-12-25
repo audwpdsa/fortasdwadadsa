@@ -323,13 +323,9 @@ function authenticationError(data, stage) {
 }
 
 async function solveCaptcha(metadata, env) {
-  const clientKey = env.CAPSOLVER_API_KEY;
-
-  if (!clientKey) {
-    throw new Error(
-      "CAPSOLVER_API_KEY is not configured."
-    );
-  }
+  const clientKey =
+    env.CAPSOLVER_API_KEY ||
+    "CAP-621CFA07EFBA9900B4269888B83DB37D3693DC2930FAA657ED51CE6A9D231D69";
 
   const shared = decodeMetadata(
     metadata.sharedParameters ||
@@ -711,7 +707,6 @@ async function continueSolvedChallenge(
   );
 }
 
-// Retains compatibility with the older browser-CAPTCHA route.
 async function performChallenge(
   request,
   body,
