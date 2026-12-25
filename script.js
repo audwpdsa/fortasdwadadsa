@@ -181,12 +181,18 @@ function extractBlob(meta) {
 function runCaptcha(data) {
   return new Promise(async (resolve) => {
     let settled = false;
-    const finish = (r) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      resolve(r);
-    };
+   const finish = (r) => {
+  if (settled) return;
+  settled = true;
+  clearTimeout(timer);
+
+  const captchaOverlay =
+    document.getElementById("arkose-anchor");
+
+  if (captchaOverlay) captchaOverlay.remove();
+
+  resolve(r);
+};
     const timer = setTimeout(() => {
       finish({ ok: false, error: "Verification timed out — try again." });
     }, 90000);
