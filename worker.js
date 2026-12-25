@@ -391,72 +391,50 @@ async function solveCaptcha(metadata, env) {
     shared.blob ||
     "";
 
-  const baseTask = {
-    websiteURL: "https://www.roblox.com/login",
+  const task = {
+    type: "FunCaptchaTaskProxyLess",
+    websiteURL: "https://www.roblox.com",
     websitePublicKey: ROBLOX_CAPTCHA_KEY,
     funcaptchaApiJSSubdomain:
       "https://roblox-api.arkoselabs.com",
-    data: JSON.stringify({ blob }),
   };
 
-  const taskTypes = [
-    "FunCaptchaTaskProxyLess",
-    "FunCaptchaTaskProxyless",
-    "FunCaptchaTask",
-    "RobloxTaskProxyLess",
-    "RobloxTaskProxyless",
-    "RobloxTask",
-    "RobloxFunCaptchaTaskProxyLess",
-  ];
-
-  let taskId = "";
-  const errors = [];
-
-  for (const type of taskTypes) {
-    const createResponse = await fetch(
-      CAPSOLVER_CREATE,
-      {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-        },
-        body: JSON.stringify({
-          clientKey,
-          task: {
-            type,
-            ...baseTask,
-          },
-        }),
-      }
-    );
-
-    const createData = await responseJson(
-      createResponse
-    );
-
-    if (
-      createResponse.ok &&
-      !createData.errorId &&
-      createData.taskId
-    ) {
-      taskId = createData.taskId;
-      break;
-    }
-
-    const message =
-      createData.errorDescription ||
-      createData.errorCode ||
-      "Unknown CapSolver error";
-
-    errors.push(type + ": " + message);
+  if (blob) {
+    task.data = JSON.stringify({ blob });
   }
 
-  if (!taskId) {
+  const createResponse = await fetch(
+    CAPSOLVER_CREATE,
+    {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        clientKey,
+        task,
+      }),
+    }
+  );
+
+  const createData = await responseJson(
+    createResponse
+  );
+
+  if (
+    !createResponse.ok ||
+    createData.errorId ||
+    !createData.taskId
+  ) {
     throw new Error(
       "CapSolver createTask failed: " +
-        errors.join(" | ")
+        (createData.errorDescription ||
+          createData.errorCode ||
+          "Unknown error")
     );
   }
+
+  const taskId = createData.taskId;
 
   for (let attempt = 0; attempt < 60; attempt++) {
     await new Promise((resolve) =>
@@ -740,11 +718,6 @@ async function continueSolvedChallenge(
   const useContinueMode =
     shared.useContinueMode;
 
-  /*
-   * Roblox's current metadata uses useContinueMode:false.
-   * In that mode, retry /v2/login directly with the solved
-   * challenge instead of calling /challenge/v1/continue.
-   */
   if (
     useContinueMode === false ||
     useContinueMode === "false"
